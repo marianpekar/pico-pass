@@ -18,13 +18,13 @@ The device locks itself after five minutes of inactivity; to change this, look f
 
 1. Clone this repository:
 
-```bash
+```sh
 git clone git@github.com:marianpekar/pico-pass.git
 ```
 
 2. Set your PIN and provide one or more entries through an `init.json` file in the `src` directory. The PIN can use the `up`, `down`, `left`, `right`, `a` and `b` keys; `user` is optional.
 
-```bash
+```sh
 vim ./pico-pass/src/init.json
 ```
 
@@ -42,19 +42,19 @@ Write you JSON based on the following example.
 
 4. Plug the device in while holding the BOOTSEL button on the Raspberry Pi, mount it as `RP2350` and deploy the CircuitPython `.uf2` file:
 
-```bash
+```sh
 cp ./pico-pass/circuitpython/*.uf2 /run/media/<your username>/RP2350/
 ```
 
 5. The device reboots on its own and should then mount as `CIRCUITPY`. Deploy the entire content of the `src` directory, including `lib`:
 
-```bash
+```sh
 cp -r ./pico-pass/src/* /run/media/<your username>/CIRCUITPY/
 ```
 
 6. The device should restart itself, and the following message should appear on the LCD:
 
-```txt
+```text
 init.json found
 \(^-^)/
 replug device to start
@@ -64,7 +64,7 @@ replug device to start
 
 7. Use `wipe.py` to delete `init.json` from your PC. Normal remove leaves the data recoverable on disk, so `wipe.py` overwrites the file before removing it.
 
-```shell
+```sh
 python pico-pass/wipe.py ./pico-pass/src/init.json
 ```
 
@@ -74,7 +74,7 @@ If something goes wrong, unplug the device, hold A and plug it in again, mount `
 
 ## Project Structure
 
-```txt
+```text
 pico-pass/
 ├── circuitpython/
 │   └── adafruit-circuitpython-…-11.0.0.uf2     # CircuitPython firmware
