@@ -10,7 +10,7 @@ Credentials are never stored on the device in plain text. You provide an `init.j
 
 The device starts locked, and credentials are decrypted only when the user enters the correct PIN. If a wrong PIN is entered, the device gives the user the finger (`.(~-~).!.`). You can change the kaomojis and messages in `code.py`; look for the `unlock` function. When you enter maintenance mode (plug the device in while holding the A button), `entries.py` is deleted, so you have to provide `init.json` again.
 
-This won't stop a determined attacker. Anyone holding the device can copy the encrypted file off it through the Pico's BOOTSEL mode and try PINs offline. Each extra key multiplies the work by 6. A 13-key PIN takes about a week to guess on a typical PC but under an hour on one high-end GPU. A 16-key PIN takes about a year on that GPU. Choose a length that gives you enough time to change your passwords if you lose the device.
+This won't stop a determined attacker. Anyone holding the device can copy the encrypted file off it through the Pico's BOOTSEL mode and try PINs offline. Each extra key multiplies the work by 6. A 13-key PIN takes up to about a week to guess on a typical PC, but under an hour on one high-end GPU. On that GPU, a 16-key PIN takes up to about 9 days and an 18-key PIN up to about a year. Choose a length that gives you enough time to change your passwords if you lose the device.
 
 The device locks itself after five minutes of inactivity; to change this, look for the `AUTO_LOCK_NS` line in `code.py`. To toggle autolock, hold the joystick pressed for 5 seconds (a short press locks the device). The screen turns off after 30 seconds of inactivity; to change this, look for `SCREEN_OFF_NS` in `code.py`.
 
